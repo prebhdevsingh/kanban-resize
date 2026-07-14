@@ -1,0 +1,134 @@
+/* Header buttons */
+.kanban-resize-maximize-btn,
+.kanban-resize-reset-btn {
+  cursor: pointer;
+  padding: 2px 6px;
+  margin: 0 2px;
+  font-size: 14px;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  border-radius: var(--radius-s);
+}
+
+.kanban-resize-maximize-btn:hover,
+.kanban-resize-reset-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+/* Reset icon only visible when lane has a custom width */
+.kanban-resize-reset-btn {
+  display: none;
+}
+
+.kanban-plugin__lane-wrapper.kanban-resize-has-custom-width .kanban-resize-reset-btn {
+  display: inline-flex;
+  color: var(--interactive-accent);
+}
+
+/* Resize handle on right edge of each lane wrapper */
+.kanban-plugin__lane-wrapper {
+  position: relative;
+}
+
+/* Let Kanban's native collapsed-lane styles win over our inline width */
+.kanban-plugin__lane-wrapper.collapse-horizontal {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+}
+
+.kanban-plugin__lane-wrapper.collapse-horizontal .kanban-resize-handle,
+.kanban-plugin__lane-wrapper.collapse-horizontal .kanban-resize-reset-btn {
+  display: none !important;
+}
+
+.kanban-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  background: transparent;
+  z-index: 10;
+  transition: background 0.15s ease;
+}
+
+.kanban-resize-handle:hover,
+.kanban-resize-handle:active {
+  background: var(--interactive-accent);
+  opacity: 0.6;
+}
+
+/* Maximize mode */
+.kanban-plugin__board.kanban-resize-board-has-maximized {
+  --lane-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+.kanban-plugin__board.kanban-resize-board-has-maximized .kanban-resize-handle {
+  display: none !important;
+}
+
+.kanban-plugin__board.kanban-resize-board-has-maximized .kanban-plugin__lane-wrapper:not(.kanban-resize-wrapper-maximized) {
+  display: none !important;
+}
+
+.kanban-plugin__board.kanban-resize-board-has-maximized .kanban-plugin__lane-wrapper.kanban-resize-wrapper-maximized {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+.kanban-plugin__board.kanban-resize-board-has-maximized .kanban-plugin__lane-wrapper.kanban-resize-wrapper-maximized .kanban-plugin__lane {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.kanban-plugin__board.kanban-resize-board-has-maximized .kanban-plugin__lane-form-wrapper,
+.kanban-plugin__board.kanban-resize-board-has-maximized .kanban-plugin__lane-placeholder {
+  display: none !important;
+}
+
+/* Linked-note previews (rendered under task cards when in maximized view) */
+.kanban-resize-preview {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--interactive-accent);
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  font-size: 0.9em;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.kanban-resize-preview-title {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.85em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.kanban-resize-preview-body {
+  color: var(--text-normal);
+}
+
+.kanban-resize-preview-body > *:first-child {
+  margin-top: 0;
+}
+
+.kanban-resize-preview-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.kanban-resize-preview-error {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.85em;
+}

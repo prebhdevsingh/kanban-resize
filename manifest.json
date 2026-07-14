@@ -1,0 +1,9 @@
+{
+  "id": "kanban-resize",
+  "name": "Kanban Resize",
+  "version": "0.5.0",
+  "minAppVersion": "1.0.0",
+  "description": "Drag-to-resize columns for the Kanban plugin. Persists widths per list. Also offers a maximize toggle and optional linked-note previews.",
+  "author": "psingh",
+  "isDesktopOnly": false
+}
